@@ -1,11 +1,11 @@
 const express = require("express");
 const Donation = require("../models/Donation");
 const Stock = require("../models/Stock");
-const { auth, organizationOnly } = require("../middleware/auth");
+const { auth, organizationOnly , donorOnly } = require("../middleware/auth");
 
 const router = express.Router();
 
-router.post("/add", async (req, res) => {
+router.post("/add", auth, donorOnly, async (req, res) => {
   try {
     const donation = await Donation.create(req.body);
     res.status(201).json({ message: "Donation request sent", donation });
