@@ -1,6 +1,7 @@
 const express = require("express");
 const Donation = require("../models/Donation");
 const Stock = require("../models/Stock");
+const { auth, organizationOnly } = require("../middleware/auth");
 
 const router = express.Router();
 
@@ -24,7 +25,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-router.put("/approve/:id", async (req, res) => {
+router.put("/approve/:id", auth, organizationOnly, async (req, res) => {
   try {
     const donation = await Donation.findByIdAndUpdate(
       req.params.id,
