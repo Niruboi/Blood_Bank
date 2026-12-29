@@ -1,0 +1,45 @@
+const express = require("express");
+const Donation = require("../models/Donation");
+const Stock = require("../models/Stock");
+
+const router = express.Router();
+
+router.post("/add", async (req, res) => {
+  try {
+    const donation = await Donation.create(req.body);
+    res.status(201).json({ message: "Donation request sent", donation });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+router.get("/", async (req, res) => {
+  try {
+    const donations = await Donation.find({ status: "pending" })
+      .populate("donor", "name")
+      .populate("organization", "name city");
+    res.json(donations);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+router.put("/approve/:id", async (req, res) => {
+  try {
+    const donation = await Donation.findByIdAndUpdate(
+      req.params.id,
+      { status: "approved" },
+      { new: true }
+    );
+    await Stock.findOneAndUpdate(
+      { organization: donation.organization, bloodGroup: donation.bloodGroup },
+      { $inc: { units: donation.units } },
+      { upsert: true }
+    );
+    res.json({ message: "Donation approved", donation });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
+module.exports = router;
