@@ -1,0 +1,40 @@
+import { useEffect, useState } from "react";
+import axios from "axios";
+
+function Requests() {
+  const [requests, setRequests] = useState([]);
+  const token = localStorage.getItem("token");
+
+  const loadRequests = async () => {
+    const res = await axios.get("http://localhost:5000/api/request", {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    setRequests(res.data);
+  };
+
+  useEffect(() => {
+    loadRequests();
+  }, []);
+
+  const approve = async (id) => {
+    await axios.put(`http://localhost:5000/api/request/approve/${id}`, {}, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    loadRequests();
+  };
+
+  return (
+    <div>
+      <h1>Blood Requests</h1>
+      {requests.map((request) => (
+        <div key={request._id}>
+          <p>{request.patientName} - {request.bloodGroup} - {request.units} units</p>
+          <p>{request.city} - {request.phone}</p>
+          <button onClick={() => approve(request._id)}>Approve</button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default Requests;
