@@ -14,9 +14,9 @@ router.post("/add", async (req, res) => {
   }
 });
 
-router.get("/", async (req, res) => {
+router.get("/", auth, organizationOnly, async (req, res) => {
   try {
-    const donations = await Donation.find({ status: "pending" })
+    const donations = await Donation.find({ status: "pending", organization: req.user.id })
       .populate("donor", "name")
       .populate("organization", "name city");
     res.json(donations);
