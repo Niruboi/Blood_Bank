@@ -39,4 +39,13 @@ router.post("/login", async (req, res) => {
   }
 });
 
+router.get("/organizations", async (req, res) => {
+  try {
+    const organizations = await User.find({ role: "organization" }).select("name city phone");
+    res.json(organizations);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 module.exports = router;
