@@ -7,7 +7,7 @@ const router = express.Router();
 
 router.post("/add", auth, donorOnly, async (req, res) => {
   try {
-    const donation = await Donation.create(req.body);
+    const donation = await Donation.create({ ...req.body, donor: req.user.id });
     res.status(201).json({ message: "Donation request sent", donation });
   } catch (err) {
     res.status(500).json({ message: err.message });
