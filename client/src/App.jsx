@@ -2,11 +2,19 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import Stock from "./pages/Stock";
+import Donors from "./pages/Donors";
+import Donate from "./pages/Donate";
+import RequestBlood from "./pages/RequestBlood";
+import UpdateStock from "./pages/UpdateStock";
+import Donations from "./pages/Donations";
+import Requests from "./pages/Requests";
 
 const ProtectedRoute = ({ children }) => {
   const token = localStorage.getItem("token");
   return token ? children : <Navigate to="/login" />;
 };
+
 function App() {
   return (
     <BrowserRouter>
@@ -15,9 +23,17 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/stock" element={<ProtectedRoute><Stock /></ProtectedRoute>} />
+        <Route path="/donors" element={<ProtectedRoute><Donors /></ProtectedRoute>} />
+        <Route path="/donate" element={<ProtectedRoute><Donate /></ProtectedRoute>} />
+        <Route path="/request" element={<ProtectedRoute><RequestBlood /></ProtectedRoute>} />
+        <Route path="/update-stock" element={<ProtectedRoute><UpdateStock /></ProtectedRoute>} />
+        <Route path="/donations" element={<ProtectedRoute><Donations /></ProtectedRoute>} />
+        <Route path="/requests" element={<ProtectedRoute><Requests /></ProtectedRoute>} />
       </Routes>
     </BrowserRouter>
   );
 }
 
+export default App;
 export default App;
