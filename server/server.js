@@ -11,6 +11,7 @@ app.use(express.json());
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/donor", require("./routes/donor"));
 app.use("/api/stock", require("./routes/stock"));
+app.use("/api/request", require("./routes/request"));
 
 app.get("/", (req, res) => {
   res.send("Blood Bank Server Running");
