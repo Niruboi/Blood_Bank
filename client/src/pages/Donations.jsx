@@ -1,0 +1,39 @@
+import { useEffect, useState } from "react";
+import axios from "axios";
+
+function Donations() {
+  const [donations, setDonations] = useState([]);
+  const token = localStorage.getItem("token");
+
+  const loadDonations = async () => {
+    const res = await axios.get("http://localhost:5000/api/donation", {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    setDonations(res.data);
+  };
+
+  useEffect(() => {
+    loadDonations();
+  }, []);
+
+  const approve = async (id) => {
+    await axios.put(`http://localhost:5000/api/donation/approve/${id}`, {}, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    loadDonations();
+  };
+
+  return (
+    <div>
+      <h1>Donation Requests</h1>
+      {donations.map((donation) => (
+        <div key={donation._id}>
+          <p>{donation.donor?.name} - {donation.bloodGroup} - {donation.units} units</p>
+          <button onClick={() => approve(donation._id)}>Approve</button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default Donations;
