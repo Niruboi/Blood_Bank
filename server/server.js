@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const mongoose = require("mongoose");
 require("dotenv").config();
 
 const app = express();
@@ -11,6 +12,10 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("Blood Bank Server Running");
 });
+
+mongoose.connect(process.env.MONGO_URL)
+  .then(() => console.log("Database Connected"))
+  .catch((err) => console.log(err));
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
