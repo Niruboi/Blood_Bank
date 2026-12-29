@@ -1,11 +1,11 @@
 const express = require("express");
 const Request = require("../models/Request");
 const Stock = require("../models/Stock");
-const { auth, organizationOnly } = require("../middleware/auth");
+const { auth, organizationOnly , userOrHospital } = require("../middleware/auth");
 
 const router = express.Router();
 
-router.post("/add", async (req, res) => {
+router.post("/add", auth, userOrHospital, async (req, res) => {
   try {
     const request = await Request.create(req.body);
     res.status(201).json({ message: "Request added", request });
