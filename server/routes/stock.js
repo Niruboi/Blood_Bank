@@ -1,9 +1,10 @@
 const express = require("express");
 const Stock = require("../models/Stock");
+const { auth, organizationOnly } = require("../middleware/auth");
 
 const router = express.Router();
 
-router.post("/update", async (req, res) => {
+router.post("/update", auth, organizationOnly, async (req, res) => {
   try {
     const { organization, bloodGroup, units } = req.body;
     const stock = await Stock.findOneAndUpdate(
