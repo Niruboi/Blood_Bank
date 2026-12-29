@@ -1,6 +1,11 @@
 const mongoose = require("mongoose");
 
 const requestSchema = new mongoose.Schema({
+  organization: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "User",
+  required: true,
+},
   patientName: { type: String, required: true },
   bloodGroup: {
     type: String,
