@@ -6,7 +6,8 @@ const router = express.Router();
 
 router.post("/update", auth, organizationOnly, async (req, res) => {
   try {
-    const { organization, bloodGroup, units } = req.body;
+    const { bloodGroup, units } = req.body;
+    const organization = req.user.id;
     const stock = await Stock.findOneAndUpdate(
       { organization, bloodGroup },
       { units },
