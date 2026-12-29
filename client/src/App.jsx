@@ -9,6 +9,7 @@ import RequestBlood from "./pages/RequestBlood";
 import UpdateStock from "./pages/UpdateStock";
 import Donations from "./pages/Donations";
 import Requests from "./pages/Requests";
+import DonorProfile from "./pages/DonorProfile";
 
 const ProtectedRoute = ({ children }) => {
   const token = localStorage.getItem("token");
@@ -30,6 +31,7 @@ function App() {
         <Route path="/update-stock" element={<ProtectedRoute><UpdateStock /></ProtectedRoute>} />
         <Route path="/donations" element={<ProtectedRoute><Donations /></ProtectedRoute>} />
         <Route path="/requests" element={<ProtectedRoute><Requests /></ProtectedRoute>} />
+        <Route path="/donor-profile" element={<ProtectedRoute><DonorProfile /></ProtectedRoute>} />
       </Routes>
     </BrowserRouter>
   );
