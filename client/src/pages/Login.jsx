@@ -17,7 +17,7 @@ function Login() {
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("name", res.data.name);
       localStorage.setItem("role", res.data.role);
-      navigate("/dashboard");
+      navigate(res.data.role === "donor" ? "/donor-profile" : "/dashboard");
     } catch (err) {
       alert(err.response?.data?.message || "Login failed");
     }
