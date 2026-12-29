@@ -14,9 +14,9 @@ router.post("/add", async (req, res) => {
   }
 });
 
-router.get("/", async (req, res) => {
+router.get("/", auth, organizationOnly, async (req, res) => {
   try {
-    const requests = await Request.find({ status: "pending" });
+    const requests = await Request.find({ status: "pending", organization: req.user.id });
     res.json(requests);
   } catch (err) {
     res.status(500).json({ message: err.message });
