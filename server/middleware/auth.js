@@ -20,4 +20,17 @@ const organizationOnly = (req, res, next) => {
   next();
 };
 
-module.exports = { auth, organizationOnly };
+const donorOnly = (req, res, next) => {
+  if (req.user.role !== "donor") {
+    return res.status(403).json({ message: "Donor access only" });
+  }
+  next();
+};
+
+const userOrHospital = (req, res, next) => {
+  if (req.user.role !== "user" && req.user.role !== "hospital") {
+    return res.status(403).json({ message: "User or hospital access only" });
+  }
+  next();
+};
+module.exports = { auth, organizationOnly , donorOnly , userOrHospital };
