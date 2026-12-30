@@ -214,6 +214,39 @@ li {
     padding: 24px;
     border-radius: 22px;
   }
+  /* Mobile polish */
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+  }
+
+  #root > div {
+    width: calc(100% - 24px);
+    margin: 18px auto;
+    padding: 22px;
+  }
+
+  h1 {
+    font-size: 30px;
+    letter-spacing: -1px;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-size: 16px;
+  }
+
+  .card-actions {
+    flex-direction: column;
+  }
+
+  .info-card {
+    padding: 18px;
+    border-radius: 18px;
+  }
+}
 
   h1 {
     font-size: 31px;
