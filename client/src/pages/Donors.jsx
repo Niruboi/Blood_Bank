@@ -6,13 +6,16 @@ function Donors() {
   const [bloodGroup, setBloodGroup] = useState("");
   const [city, setCity] = useState("");
   const [searched, setSearched] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const searchDonors = async () => {
+    setLoading(true);
     const res = await axios.get("http://localhost:5000/api/donor/search", {
   params: { bloodGroup, city },
   headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
 });
     setDonors(res.data);
+    setLoading(false);
     setSearched(true);
   };
 
@@ -28,7 +31,7 @@ function Donors() {
       </select>
       <input placeholder="City" value={city} onChange={(e) => setCity(e.target.value)} required />
       <button onClick={searchDonors}>Search</button>
-     
+     {loading && <p className="empty-message">Searching donors...</p>}
       {!searched && (
       <p className="empty-message">Select blood group and search donors</p>
     )}
