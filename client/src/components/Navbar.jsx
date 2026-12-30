@@ -4,6 +4,7 @@ import "./Navbar.css";
 function Navbar() {
   const navigate = useNavigate();
   const name = localStorage.getItem("name");
+  const role = localStorage.getItem("role");
 
   const logout = () => {
     localStorage.clear();
@@ -18,7 +19,7 @@ function Navbar() {
       <div className="navbar-links">
         <Link to="/dashboard">Dashboard</Link>
         <Link to="/stock">Stock</Link>
-        <Link to="/donors">Donors</Link>
+        {role !== "donor" && <Link to="/donors">Donors</Link>}
       </div>
       <div className="navbar-user">
         <span>{name}</span>
