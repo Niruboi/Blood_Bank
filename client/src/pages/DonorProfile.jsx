@@ -18,7 +18,9 @@ function DonorProfile() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post("http://localhost:5000/api/donor/add", form);
+      await axios.post("http://localhost:5000/api/donor/add", form, {
+  headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+});
       alert("Donor profile saved");
       navigate("/dashboard");
     } catch (err) {
