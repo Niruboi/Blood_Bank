@@ -42,7 +42,7 @@ function Donors() {
     
     {searched &&
       donors.map((donor) => (
-        <div key={donor._id}>
+        <div className="info-card" key={donor._id}>
           <h3>{donor.name} - {donor.bloodGroup}</h3>
           <p>{donor.city} - {donor.phone}</p>
         </div>
