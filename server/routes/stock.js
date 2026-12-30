@@ -19,7 +19,7 @@ router.post("/update", auth, organizationOnly, async (req, res) => {
   }
 });
 
-router.get("/", async (req, res) => {
+router.get("/", auth , async (req, res) => {
   try {
     const stocks = await Stock.find().populate("organization", "name city");
     res.json(stocks);
