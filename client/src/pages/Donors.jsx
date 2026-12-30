@@ -30,7 +30,10 @@ function Donors() {
       </select>
       <input placeholder="City" value={city} onChange={(e) => setCity(e.target.value)} required />
       <button onClick={searchDonors}>Search</button>
-
+     
+      {donors.length === 0 && (
+  <p className="empty-message">No available donors found</p>
+)}
       {donors.map((donor) => (
         <div key={donor._id}>
           <p>{donor.name} - {donor.bloodGroup}</p>
