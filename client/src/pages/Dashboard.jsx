@@ -96,7 +96,6 @@ useEffect(() => {
 )}
       {(role === "user" || role === "hospital") && (
         <Link className="dashboard-card" to="/request">Request Blood</Link>
-        <Link className="dashboard-card" to="/history">History</Link>
         <Link className="dashboard-card" to="/my-requests"> My Requests </Link>
       )}
       
@@ -106,6 +105,7 @@ useEffect(() => {
           <Link className="dashboard-card" to="/update-stock">Update Stock</Link>
           <Link className="dashboard-card" to="/donations">Donation Requests</Link>
           <Link className="dashboard-card" to="/requests">Blood Requests</Link>
+          <Link className="dashboard-card" to="/history">History</Link>
         </>
       )}
 
