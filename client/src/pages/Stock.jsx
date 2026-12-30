@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import "./Stock.css";
 import axios from "axios";
-const [bloodGroup, setBloodGroup] = useState("");
-const [city, setCity] = useState("");
-const [searched, setSearched] = useState(false);
-const [loading, setLoading] = useState(true);
+
 
 function Stock() {
   const [stocks, setStocks] = useState([]);
+  const [bloodGroup, setBloodGroup] = useState("");
+  const [city, setCity] = useState("");
+  const [searched, setSearched] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     axios.get("http://localhost:5000/api/stock", {

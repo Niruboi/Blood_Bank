@@ -33,7 +33,7 @@ function Register() {
   };
 
   return (
-    <div>
+    <div className="auth-card">
       <h1>Register</h1>
       {error && <p className="error-message">{error}</p>}
       <form onSubmit={handleRegister}>

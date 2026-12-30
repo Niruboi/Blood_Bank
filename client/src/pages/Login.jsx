@@ -42,7 +42,8 @@ function Login() {
   };
 
   return (
-    <div>
+    <div className="auth-card">
+      <p className="back-home"><Link to="/">← Back to Home</Link></p>
       <h1>Login</h1>
       {error && <p className="error-message">{error}</p>}
       <form onSubmit={handleLogin}>
