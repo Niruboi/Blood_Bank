@@ -24,7 +24,7 @@ function MyRequests() {
       )}
 
       {requests.map((request) => (
-        <div key={request._id}>
+        <div className="info-card" key={request._id}>
           <h3>
             {request.bloodGroup} - {request.units} units
           </h3>
