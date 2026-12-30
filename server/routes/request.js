@@ -22,18 +22,33 @@ router.get("/", auth, organizationOnly, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
-
 router.put("/approve/:id", auth, organizationOnly, async (req, res) => {
   try {
-    const request = await Request.findByIdAndUpdate(
-      req.params.id,
-      { status: "fulfilled" },
-      { new: true }
-    );
-    await Stock.findOneAndUpdate(
-      { organization: request.organization, bloodGroup: request.bloodGroup },
-      { $inc: { units: -request.units } }
-    );
+    const request = await Request.findOne({
+      _id: req.params.id,
+      organization: req.user.id,
+      status: "pending",
+    });
+
+    if (!request) {
+      return res.status(404).json({ message: "Blood request not found" });
+    }
+
+    const stock = await Stock.findOne({
+      organization: req.user.id,
+      bloodGroup: request.bloodGroup,
+    });
+
+    if (!stock || stock.units < request.units) {
+      return res.status(400).json({ message: "Not enough blood stock" });
+    }
+
+    stock.units -= request.units;
+    await stock.save();
+
+    request.status = "fulfilled";
+    await request.save();
+
     res.json({ message: "Request approved", request });
   } catch (err) {
     res.status(500).json({ message: err.message });
