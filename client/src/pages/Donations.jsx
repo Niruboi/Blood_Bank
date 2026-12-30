@@ -45,8 +45,10 @@ function Donations() {
          {donations.map((donation) => (
         <div className="info-card" key={donation._id}>
           <p>{donation.donor?.name} - {donation.bloodGroup} - {donation.units} units</p>
-          <button onClick={() => approve(donation._id)}>Approve</button>
-          <button onClick={() => rejectDonation(donation._id)}>Reject</button>
+          <div className="card-actions">
+          <button onClick={() => approveDonation(donation._id)}>Approve</button>
+          <button className="reject-btn" onClick={() => rejectDonation(donation._id)}>Reject</button>
+        </div>
         </div>
       ))}
     </div>
