@@ -20,11 +20,18 @@ import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 
 
-function ProtectedRoute({ children }) {
+function ProtectedRoute({ children, allowedRoles }) {
   const token = localStorage.getItem("token");
+  const role = localStorage.getItem("role");
+
   if (!token) {
     return <Navigate to="/login" />;
   }
+
+  if (allowedRoles && !allowedRoles.includes(role)) {
+    return <Navigate to="/dashboard" />;
+  }
+
   return (
     <>
       <Navbar />
