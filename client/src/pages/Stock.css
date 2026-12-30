@@ -1,0 +1,54 @@
+/* ================================
+   Blood Stock Page CSS
+   ================================ */
+
+/* Organization stock card */
+.stock-org-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: white;
+  border: 1px solid #f0dede;
+  border-left: 5px solid #c62828;
+  border-radius: 10px;
+}
+
+/* Organization name and city */
+.stock-org-info h3 {
+  margin: 0;
+}
+
+.stock-org-info p {
+  margin: 4px 0 0;
+  color: #666;
+}
+
+/* Available stock chips */
+.stock-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  align-content: flex-start;
+}
+
+.stock-chip {
+  padding: 8px 12px;
+  background: #fff5f5;
+  border-radius: 20px;
+  font-weight: bold;
+  color: #c62828;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .stock-org-card {
+    flex-direction: column;
+  }
+
+  .stock-items {
+    justify-content: flex-start;
+  }
+}
