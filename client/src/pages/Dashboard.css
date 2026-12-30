@@ -106,3 +106,29 @@
   width: 100%;
   margin-top: 16px;
 }
+
+/* Dashboard stats */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.stat-card {
+  padding: 18px;
+  background: #c62828;
+  color: white;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat-card h2 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.stat-card p {
+  margin: 4px 0 0;
+  color: white;
+}
