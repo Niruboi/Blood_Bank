@@ -39,7 +39,10 @@ function Donations() {
   return (
     <div>
       <h1>Donation Requests</h1>
-      {donations.map((donation) => (
+      {donations.length === 0 && (
+  <p className="empty-message">No pending donation requests</p>
+)}
+         {donations.map((donation) => (
         <div key={donation._id}>
           <p>{donation.donor?.name} - {donation.bloodGroup} - {donation.units} units</p>
           <button onClick={() => approve(donation._id)}>Approve</button>
