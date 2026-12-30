@@ -43,7 +43,7 @@ function Donations() {
   <p className="empty-message">No pending donation requests</p>
 )}
          {donations.map((donation) => (
-        <div key={donation._id}>
+        <div className="info-card" key={donation._id}>
           <p>{donation.donor?.name} - {donation.bloodGroup} - {donation.units} units</p>
           <button onClick={() => approve(donation._id)}>Approve</button>
           <button onClick={() => rejectDonation(donation._id)}>Reject</button>
