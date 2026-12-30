@@ -17,7 +17,23 @@ function Login() {
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("name", res.data.name);
       localStorage.setItem("role", res.data.role);
-      navigate(res.data.role === "donor" ? "/donor-profile" : "/dashboard");
+      
+      if (res.data.role === "donor") {
+      const profileRes = await axios.get(
+      "http://localhost:5000/api/donor/my-profile",
+      {
+        headers: { Authorization: `Bearer ${res.data.token}` },
+      }
+  );
+
+  if (profileRes.data) {
+    navigate("/dashboard");
+  } else {
+    navigate("/donor-profile");
+  }
+} else {
+  navigate("/dashboard");
+}
     } catch (err) {
       alert(err.response?.data?.message || "Login failed");
     }
