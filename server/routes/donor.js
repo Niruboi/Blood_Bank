@@ -55,4 +55,28 @@ router.patch("/available", auth, donorOnly, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+
+router.patch("/profile", auth, donorOnly, async (req, res) => {
+  try {
+    const donor = await Donor.findOneAndUpdate(
+      { user: req.user.id },
+      {
+        name: req.body.name,
+        bloodGroup: req.body.bloodGroup,
+        city: req.body.city,
+        phone: req.body.phone,
+      },
+      { new: true }
+    );
+
+    if (!donor) {
+      return res.status(404).json({ message: "Donor profile not found" });
+    }
+
+    res.json({ message: "Donor profile updated", donor });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 module.exports = router;
