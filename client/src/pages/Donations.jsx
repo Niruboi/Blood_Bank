@@ -23,6 +23,19 @@ function Donations() {
     loadDonations();
   };
 
+  const rejectDonation = async (id) => {
+  try {
+    await axios.put(
+      `http://localhost:5000/api/donation/reject/${id}`,
+      {},
+      { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
+    );
+    loadDonations();
+  } catch (err) {
+    alert(err.response?.data?.message || "Failed");
+  }
+};
+  
   return (
     <div>
       <h1>Donation Requests</h1>
@@ -30,6 +43,7 @@ function Donations() {
         <div key={donation._id}>
           <p>{donation.donor?.name} - {donation.bloodGroup} - {donation.units} units</p>
           <button onClick={() => approve(donation._id)}>Approve</button>
+          <button onClick={() => rejectDonation(donation._id)}>Reject</button>
         </div>
       ))}
     </div>
