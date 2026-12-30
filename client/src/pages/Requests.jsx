@@ -44,6 +44,7 @@ function Requests() {
           <p>{request.patientName} - {request.bloodGroup} - {request.units} units</p>
           <p>{request.city} - {request.phone}</p>
           <button onClick={() => approve(request._id)}>Approve</button>
+          <button onClick={() => rejectRequest(request._id)}>Reject</button>
         </div>
       ))}
     </div>
