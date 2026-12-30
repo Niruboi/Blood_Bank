@@ -43,16 +43,16 @@ useEffect(() => {
 };
   
   return (
-    <div>
+    <div className="dashboard-page">
       <h1>Welcome {name}</h1>
       <p>Role: {role}</p>
 
-      <Link to="/stock">Blood Stock</Link>
-      <Link to="/donors">Search Donors</Link>
+      <Link className="dashboard-card" to="/stock">Blood Stock</Link>
+      <Link className="dashboard-card" to="/donors">Search Donors</Link>
 
       {role === "donor" && (
   <>
-    <Link to="/donate">Donate Blood</Link>
+    <Link className="dashboard-card" to="/donate">Donate Blood</Link>
     <div className="toggle-row">
       <span>Available for donation</span>
       <label className="switch">
@@ -63,13 +63,13 @@ useEffect(() => {
   </>
 )}
       {(role === "user" || role === "hospital") && (
-        <Link to="/request">Request Blood</Link>
+        <Link className="dashboard-card" to="/request">Request Blood</Link>
       )}
       {role === "organization" && (
         <>
-          <Link to="/update-stock">Update Stock</Link>
-          <Link to="/donations">Donation Requests</Link>
-          <Link to="/requests">Blood Requests</Link>
+          <Link className="dashboard-card" to="/update-stock">Update Stock</Link>
+          <Link className="dashboard-card" to="/donations">Donation Requests</Link>
+          <Link className="dashboard-card" to="/requests">Blood Requests</Link>
         </>
       )}
 
