@@ -61,3 +61,48 @@
 .switch input:checked + .slider::before {
   transform: translateX(24px);
 }
+
+/* Dashboard page layout */
+.dashboard-page {
+  max-width: 760px !important;
+}
+
+/* Dashboard heading */
+.dashboard-page h1 {
+  text-align: left;
+  margin-bottom: 4px;
+}
+
+.dashboard-page p {
+  color: #666;
+  margin-top: 0;
+  text-transform: capitalize;
+}
+
+/* Dashboard menu cards */
+.dashboard-card {
+  display: block;
+  padding: 18px;
+  margin: 12px 0;
+  background: white;
+  border: 1px solid #f0dede;
+  border-left: 5px solid #c62828;
+  border-radius: 10px;
+  color: #222;
+  font-size: 17px;
+  text-align: left;
+  text-decoration: none;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+  transition: 0.2s;
+}
+
+.dashboard-card:hover {
+  background: #fff5f5;
+  transform: translateY(-2px);
+}
+
+/* Logout button */
+.dashboard-page button {
+  width: 100%;
+  margin-top: 16px;
+}
