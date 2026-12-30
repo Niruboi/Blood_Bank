@@ -4,37 +4,57 @@ import "./Home.css";
 function Home() {
   return (
     <div className="home-page">
-      <h1>Blood Bank</h1>
-      <p className="home-subtitle">
-        Find blood stock, search available donors, and request blood from
-        nearby organizations.
-      </p>
+      <nav className="home-nav">
+        <div className="home-logo">Blood Bank</div>
+        <div className="home-nav-links">
+          <Link to="/login">Login</Link>
+          <Link className="home-nav-btn" to="/register">
+            Get Started
+          </Link>
+        </div>
+      </nav>
 
-      <div className="home-actions">
-        <Link className="home-btn" to="/login">
-          Login
-        </Link>
-        <Link className="home-btn home-btn-outline" to="/register">
-          Register
-        </Link>
-      </div>
+      <section className="home-hero">
+        <p className="home-badge">Donate Blood • Save Lives</p>
+        <h1>
+          Every drop
+          <br />
+          can save a life.
+        </h1>
+        <p className="home-subtitle">
+          Find blood stock, search available donors, and request blood from
+          nearby organizations — fast, simple and reliable.
+        </p>
 
-      <div className="home-features">
+        <div className="home-actions">
+          <Link className="home-btn" to="/register">
+            Get Started
+          </Link>
+          <Link className="home-btn home-btn-ghost" to="/login">
+            Login
+          </Link>
+        </div>
+      </section>
+
+      <section className="home-features">
         <div className="home-card">
-          <h3>For Patients & Hospitals</h3>
-          <p>Search blood stock and send a blood request to an organization.</p>
+          <span>01</span>
+          <h3>Patients & Hospitals</h3>
+          <p>Search live blood stock and send requests to organizations.</p>
         </div>
 
         <div className="home-card">
-          <h3>For Donors</h3>
-          <p>Create your donor profile and donate blood when needed.</p>
+          <span>02</span>
+          <h3>Donors</h3>
+          <p>Create your profile, stay available, and donate when needed.</p>
         </div>
 
         <div className="home-card">
-          <h3>For Blood Banks</h3>
-          <p>Manage blood stock and approve donation and blood requests.</p>
+          <span>03</span>
+          <h3>Blood Banks</h3>
+          <p>Manage stock and approve donation and blood requests.</p>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
