@@ -7,7 +7,10 @@ const router = express.Router();
 
 router.post("/add", auth, userOrHospital, async (req, res) => {
   try {
-    const request = await Request.create(req.body);
+    const request = await Request.create({
+  ...req.body,
+  requestedBy: req.user.id,
+});
     res.status(201).json({ message: "Request added", request });
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -71,4 +74,15 @@ router.put("/reject/:id", auth, organizationOnly, async (req, res) => {
   }
 });
 
+router.get("/my", auth, userOrHospital, async (req, res) => {
+  try {
+    const requests = await Request.find({ requestedBy: req.user.id })
+      .populate("organization", "name city")
+      .sort({ _id: -1 });
+
+    res.json(requests);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 module.exports = router;
