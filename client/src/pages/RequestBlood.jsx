@@ -53,7 +53,7 @@ function RequestBlood() {
           <option>O+</option><option>O-</option>
         </select>
         <input name="city" placeholder="City" onChange={handleChange} required />
-        <input name="phone" placeholder="Phone" onChange={handleChange} required />
+        <input name="phone" placeholder="Phone" pattern="[0-9]{10}" title="Enter 10 digit phone number" onChange={handleChange} required />
         <input name="units" type="number" min="1" value={form.units} onChange={handleChange} required />
         <button type="submit">Request</button>
       </form>
