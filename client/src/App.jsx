@@ -13,6 +13,7 @@ import Requests from "./pages/Requests";
 import DonorProfile from "./pages/DonorProfile";
 import Navbar from "./components/Navbar";
 import MyRequests from "./pages/MyRequests";
+import EditProfile from "./pages/EditProfile";
 
 
 function ProtectedRoute({ children }) {
@@ -45,6 +46,7 @@ function App() {
         <Route path="/requests" element={<ProtectedRoute><Requests /></ProtectedRoute>} />
         <Route path="/donor-profile" element={<ProtectedRoute><DonorProfile /></ProtectedRoute>} />
         <Route path="/my-requests" element={<ProtectedRoute><MyRequests /></ProtectedRoute>} />
+        <Route path="/edit-profile" element={<ProtectedRoute><EditProfile /></ProtectedRoute>}/>
   
     
      
