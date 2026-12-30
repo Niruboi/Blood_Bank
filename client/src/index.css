@@ -71,7 +71,12 @@ li {
   background: #fff5f5;
   border-radius: 8px;
 }
-
+/* Empty state message */
+.empty-message {
+  text-align: center;
+  color: #888;
+  padding: 24px 0;
+}
 @media (max-width: 600px) {
   #root > div {
     margin: 16px;
