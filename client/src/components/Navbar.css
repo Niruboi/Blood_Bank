@@ -1,0 +1,61 @@
+/* ================================
+   Navbar CSS
+   ================================ */
+
+.navbar {
+  max-width: 1000px !important;
+  margin: 0 auto 20px !important;
+  padding: 14px 20px !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: #c62828 !important;
+  color: white;
+  border-radius: 0 0 12px 12px;
+  box-shadow: none !important;
+}
+
+.navbar-title {
+  color: white !important;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+  background: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 18px;
+}
+
+.navbar-links a {
+  color: white !important;
+  text-decoration: none;
+  background: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-user button {
+  width: auto !important;
+  padding: 8px 16px !important;
+  background: white !important;
+  color: #c62828 !important;
+}
+
+/* Mobile navbar */
+@media (max-width: 700px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
