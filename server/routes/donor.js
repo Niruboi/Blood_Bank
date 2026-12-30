@@ -13,7 +13,7 @@ router.post("/add", auth, donorOnly, async (req, res) => {
   }
 });
 
-router.get("/search", async (req, res) => {
+router.get("/search", auth , async (req, res) => {
   try {
     const { bloodGroup, city } = req.query;
     const filter = { available: true };
