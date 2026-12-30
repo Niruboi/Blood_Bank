@@ -1,60 +1,79 @@
-/* ================================
-   Navbar CSS
-   ================================ */
-
+/* Premium navbar */
 .navbar {
-  max-width: 1000px !important;
-  margin: 0 auto 20px !important;
-  padding: 14px 20px !important;
+  max-width: 1100px !important;
+  margin: 22px auto 0 !important;
+  padding: 16px 22px !important;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  background: #c62828 !important;
-  color: white;
-  border-radius: 0 0 12px 12px;
-  box-shadow: none !important;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(16px);
 }
 
 .navbar-title {
-  color: white !important;
-  font-size: 22px;
-  font-weight: bold;
-  text-decoration: none;
-  background: none !important;
-  padding: 0 !important;
   margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: none !important;
+  color: white !important;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
 }
 
 .navbar-links {
   display: flex;
-  gap: 18px;
+  align-items: center;
+  gap: 8px;
 }
 
 .navbar-links a {
-  color: white !important;
-  text-decoration: none;
-  background: none !important;
-  padding: 0 !important;
+  width: auto !important;
   margin: 0 !important;
+  padding: 9px 14px !important;
+  background: none !important;
+  border: none !important;
+  color: #d4d4d4 !important;
+  font-size: 14px;
+}
+
+.navbar-links a:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: white !important;
 }
 
 .navbar-user {
   display: flex;
   align-items: center;
   gap: 12px;
+  color: #e5e5e5;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .navbar-user button {
   width: auto !important;
-  padding: 8px 16px !important;
+  padding: 9px 16px !important;
   background: white !important;
-  color: #c62828 !important;
+  color: black !important;
 }
 
-/* Mobile navbar */
-@media (max-width: 700px) {
+/* Mobile */
+@media (max-width: 760px) {
   .navbar {
+    margin: 14px !important;
+    border-radius: 24px !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .navbar-links,
+  .navbar-user {
     flex-wrap: wrap;
     justify-content: center;
   }
