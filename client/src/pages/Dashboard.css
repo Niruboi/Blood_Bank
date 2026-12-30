@@ -1,134 +1,135 @@
-/* ================================
-   Dashboard Page CSS
-   ================================ */
+/* Premium dashboard */
+.dashboard-page {
+  max-width: 860px !important;
+}
 
-/* Availability toggle row */
+.dashboard-page h1 {
+  text-align: left;
+  font-size: 42px;
+  margin-bottom: 6px;
+}
+
+.dashboard-page > p {
+  color: #a3a3a3;
+  text-transform: capitalize;
+  margin-top: 0;
+}
+
+/* Stats */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 26px 0;
+}
+
+.stat-card {
+  padding: 26px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at top right, rgba(239, 68, 68, 0.45), transparent 55%),
+    rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.stat-card h2 {
+  margin: 0;
+  font-size: 44px;
+  letter-spacing: -2px;
+}
+
+.stat-card p {
+  margin: 6px 0 0;
+  color: #d4d4d4;
+  font-weight: 600;
+}
+
+/* Menu cards */
+.dashboard-card {
+  display: block;
+  margin: 12px 0 !important;
+  padding: 20px 22px !important;
+  text-align: left !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  border-radius: 20px !important;
+  font-size: 16px;
+}
+
+.dashboard-card:hover {
+  background: rgba(220, 38, 38, 0.16) !important;
+  transform: translateY(-2px);
+}
+
+/* Donor availability toggle */
 .toggle-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 10px 0;
-  padding: 12px;
-  background: #fff5f5;
-  border-radius: 8px;
-  font-weight: bold;
+  margin: 12px 0;
+  padding: 18px 22px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 20px;
+  font-weight: 700;
 }
 
-/* Toggle switch outer box */
 .switch {
   position: relative;
-  width: 52px;
-  height: 28px;
+  width: 56px;
+  height: 30px;
   flex-shrink: 0;
 }
 
-/* Hide original checkbox */
 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-/* Slider track (OFF state) */
 .slider {
   position: absolute;
   inset: 0;
-  background: #ccc;
-  border-radius: 28px;
   cursor: pointer;
-  transition: 0.3s;
+  background: #404040;
+  border-radius: 999px;
+  transition: 0.25s;
 }
 
-/* Slider round button */
 .slider::before {
   content: "";
   position: absolute;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   left: 3px;
   top: 3px;
   background: white;
   border-radius: 50%;
-  transition: 0.3s;
+  transition: 0.25s;
 }
 
-/* Slider track (ON state) */
 .switch input:checked + .slider {
-  background: #c62828;
+  background: #dc2626;
 }
 
-/* Move round button to right (ON state) */
 .switch input:checked + .slider::before {
-  transform: translateX(24px);
+  transform: translateX(26px);
 }
 
-/* Dashboard page layout */
-.dashboard-page {
-  max-width: 760px !important;
-}
-
-/* Dashboard heading */
-.dashboard-page h1 {
-  text-align: left;
-  margin-bottom: 4px;
-}
-
-.dashboard-page p {
-  color: #666;
-  margin-top: 0;
-  text-transform: capitalize;
-}
-
-/* Dashboard menu cards */
-.dashboard-card {
-  display: block;
-  padding: 18px;
-  margin: 12px 0;
+/* Logout */
+.dashboard-page > button {
+  margin-top: 18px;
   background: white;
-  border: 1px solid #f0dede;
-  border-left: 5px solid #c62828;
-  border-radius: 10px;
-  color: #222;
-  font-size: 17px;
-  text-align: left;
-  text-decoration: none;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
-  transition: 0.2s;
+  color: black;
 }
 
-.dashboard-card:hover {
-  background: #fff5f5;
-  transform: translateY(-2px);
-}
+/* Mobile */
+@media (max-width: 640px) {
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
 
-/* Logout button */
-.dashboard-page button {
-  width: 100%;
-  margin-top: 16px;
-}
-
-/* Dashboard stats */
-.stats-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 18px 0;
-}
-
-.stat-card {
-  padding: 18px;
-  background: #c62828;
-  color: white;
-  border-radius: 12px;
-  text-align: center;
-}
-
-.stat-card h2 {
-  margin: 0;
-  font-size: 32px;
-}
-
-.stat-card p {
-  margin: 4px 0 0;
-  color: white;
+  .dashboard-page h1 {
+    font-size: 34px;
+  }
 }
