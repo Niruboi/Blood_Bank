@@ -84,6 +84,7 @@ useEffect(() => {
       {role === "donor" && (
   <>
     <Link className="dashboard-card" to="/donate">Donate Blood</Link>
+    <Link className="dashboard-card" to="/my-donations">My Donations</Link>
     <div className="toggle-row">
       <span>Available for donation</span>
       <label className="switch">
