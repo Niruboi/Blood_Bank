@@ -97,5 +97,26 @@ router.get("/history", auth, organizationOnly, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+router.put("/cancel/:id", auth, userOrHospital, async (req, res) => {
+  try {
+    const request = await Request.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        requestedBy: req.user.id,
+        status: "pending",
+      },
+      { status: "cancelled" },
+      { new: true }
+    );
+
+    if (!request) {
+      return res.status(404).json({ message: "Pending request not found" });
+    }
+
+    res.json({ message: "Request cancelled", request });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 
 module.exports = router;
