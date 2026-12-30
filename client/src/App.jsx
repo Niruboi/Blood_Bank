@@ -49,17 +49,17 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         <Route path="/stock" element={<ProtectedRoute><Stock /></ProtectedRoute>} />
-        <Route path="/donors" element={<ProtectedRoute><Donors /></ProtectedRoute>} />
-        <Route path="/donate" element={<ProtectedRoute><Donate /></ProtectedRoute>} />
-        <Route path="/request" element={<ProtectedRoute><RequestBlood /></ProtectedRoute>} />
-        <Route path="/update-stock" element={<ProtectedRoute><UpdateStock /></ProtectedRoute>} />
-        <Route path="/donations" element={<ProtectedRoute><Donations /></ProtectedRoute>} />
-        <Route path="/requests" element={<ProtectedRoute><Requests /></ProtectedRoute>} />
-        <Route path="/donor-profile" element={<ProtectedRoute><DonorProfile /></ProtectedRoute>} />
-        <Route path="/my-requests" element={<ProtectedRoute><MyRequests /></ProtectedRoute>} />
+        <Route path="/donors" element={<ProtectedRoute allowedRoles={["user", "hospital", "organization"]}><Donors /></ProtectedRoute>} />
+        <Route path="/donate" element={<ProtectedRoute allowedRoles={["donor"]}><Donate /></ProtectedRoute>} />
+        <Route path="/request" element={<ProtectedRoute allowedRoles={["user", "hospital"]}><RequestBlood /></ProtectedRoute>} />
+        <Route path="/update-stock" element={<ProtectedRoute allowedRoles={["organization"]}><UpdateStock /></ProtectedRoute>} />
+        <Route path="/donations" element={<ProtectedRoute allowedRoles={["organization"]}><Donations /></ProtectedRoute>} />
+        <Route path="/requests" element={<ProtectedRoute allowedRoles={["organization"]}><Requests /></ProtectedRoute>} />
+        <Route path="/donor-profile" element={<ProtectedRoute allowedRoles={["donor"]}><DonorProfile /></ProtectedRoute>} />
+        <Route path="/my-requests" element={<ProtectedRoute allowedRoles={["user", "hospital"]}><MyRequests /></ProtectedRoute>} />
         <Route path="/edit-profile" element={<ProtectedRoute><EditProfile /></ProtectedRoute>}/>
-        <Route path="/my-donations" element={<ProtectedRoute><MyDonations /></ProtectedRoute>}/>
-        <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>}/>
+        <Route path="/my-donations" element={<ProtectedRoute allowedRoles={["donor"]}><MyDonations /></ProtectedRoute>} />
+        <Route path="/history" element={<ProtectedRoute allowedRoles={["organization"]}><History /></ProtectedRoute>} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password/:token" element={<ResetPassword />} />
   
