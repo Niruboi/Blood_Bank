@@ -5,6 +5,7 @@ function Donors() {
   const [donors, setDonors] = useState([]);
   const [bloodGroup, setBloodGroup] = useState("");
   const [city, setCity] = useState("");
+  const [searched, setSearched] = useState(false);
 
   const searchDonors = async () => {
     const res = await axios.get("http://localhost:5000/api/donor/search", {
@@ -12,11 +13,8 @@ function Donors() {
   headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
 });
     setDonors(res.data);
+    setSearched(true);
   };
-
-  useEffect(() => {
-    searchDonors();
-  }, []);
 
   return (
     <div>
@@ -31,15 +29,21 @@ function Donors() {
       <input placeholder="City" value={city} onChange={(e) => setCity(e.target.value)} required />
       <button onClick={searchDonors}>Search</button>
      
-      {donors.length === 0 && (
-  <p className="empty-message">No available donors found</p>
-)}
-      {donors.map((donor) => (
+      {!searched && (
+      <p className="empty-message">Select blood group and search donors</p>
+    )}
+
+    {searched && donors.length === 0 && (
+      <p className="empty-message">No available donors found</p>
+    )}
+    
+    {searched &&
+      donors.map((donor) => (
         <div key={donor._id}>
-          <p>{donor.name} - {donor.bloodGroup}</p>
+          <h3>{donor.name} - {donor.bloodGroup}</h3>
           <p>{donor.city} - {donor.phone}</p>
         </div>
-      ))}
+  ))}
     </div>
   );
 }
