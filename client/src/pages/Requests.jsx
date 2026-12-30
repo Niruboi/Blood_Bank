@@ -43,11 +43,13 @@ function Requests() {
   <p className="empty-message">No pending blood requests</p>
 )}
       {requests.map((request) => (
-        <div key={request._id}>
+        <div className="info-card" key={request._id}>
           <p>{request.patientName} - {request.bloodGroup} - {request.units} units</p>
           <p>{request.city} - {request.phone}</p>
-          <button onClick={() => approve(request._id)}>Approve</button>
-          <button onClick={() => rejectRequest(request._id)}>Reject</button>
+          <div className="card-actions">
+            <button onClick={() => approveRequest(request._id)}>Approve</button>
+            <button className="reject-btn" onClick={() => rejectRequest(request._id)}>Reject</button>
+          </div>
         </div>
       ))}
     </div>
