@@ -39,6 +39,9 @@ function Requests() {
   return (
     <div>
       <h1>Blood Requests</h1>
+      {requests.length === 0 && (
+  <p className="empty-message">No pending blood requests</p>
+)}
       {requests.map((request) => (
         <div key={request._id}>
           <p>{request.patientName} - {request.bloodGroup} - {request.units} units</p>
