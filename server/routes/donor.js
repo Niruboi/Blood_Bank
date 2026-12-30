@@ -6,6 +6,11 @@ const router = express.Router();
 
 router.post("/add", auth, donorOnly, async (req, res) => {
   try {
+    const existingDonor = await Donor.findOne({ user: req.user.id });
+    if (existingDonor) {
+      return res.status(400).json({ message: "Donor profile already exists" });
+    }
+    
     const donor = await Donor.create({ ...req.body, user: req.user.id })
     res.status(201).json({ message: "Donor added", donor });
   } catch (err) {
