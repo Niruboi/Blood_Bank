@@ -2,6 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
+
 function Register() {
   const [form, setForm] = useState({
     name: "",
@@ -11,6 +12,7 @@ function Register() {
     city: "",
     phone: "",
   });
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -34,7 +36,8 @@ function Register() {
       <form onSubmit={handleRegister}>
         <input name="name" placeholder="Name" onChange={handleChange} required />
         <input name="email" type="email" placeholder="Email" onChange={handleChange} required />
-        <input name="password" type="password" placeholder="Password" onChange={handleChange} required />
+        <input name="password" type={showPassword ? "text" : "password"} placeholder="Password" onChange={handleChange} required />
+        <button type="button" className="reject-btn" onClick={() => setShowPassword(!showPassword)}>{showPassword ? "Hide Password" : "Show Password"}</button>
         <select name="role" onChange={handleChange}>
           <option value="user">User</option>
           <option value="donor">Donor</option>
