@@ -15,6 +15,28 @@ function MyRequests() {
       .catch((err) => console.log(err));
   }, []);
 
+  const cancelRequest = async (id) => {
+  try {
+    await axios.put(
+      `http://localhost:5000/api/request/cancel/${id}`,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+      }
+    );
+
+    setRequests((old) =>
+      old.map((request) =>
+        request._id === id ? { ...request, status: "cancelled" } : request
+      )
+    );
+  } catch (err) {
+    alert(err.response?.data?.message || "Failed to cancel request");
+  }
+};
+  
   return (
     <div>
       <h1>My Requests</h1>
@@ -32,6 +54,9 @@ function MyRequests() {
             {request.organization?.name}, {request.organization?.city}
           </p>
           <p>Status: {request.status}</p>
+          {request.status === "pending" && (
+          <button className="reject-btn"onClick={() => cancelRequest(request._id)}>Cancel Request</button>
+)}
         </div>
       ))}
     </div>
