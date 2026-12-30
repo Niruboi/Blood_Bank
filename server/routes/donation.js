@@ -59,4 +59,16 @@ router.put("/reject/:id", auth, organizationOnly, async (req, res) => {
   }
 });
 
+router.get("/my", auth, donorOnly, async (req, res) => {
+  try {
+    const donations = await Donation.find({ donor: req.user.id })
+      .populate("organization", "name city")
+      .sort({ _id: -1 });
+
+    res.json(donations);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 module.exports = router;
