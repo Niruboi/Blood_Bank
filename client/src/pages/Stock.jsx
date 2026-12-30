@@ -29,6 +29,9 @@ function Stock() {
   return (
     <div>
       <h1>Blood Stock</h1>
+      {stocks.length === 0 && (
+  <p className="empty-message">No blood stock available</p>
+)}
       {Object.values(groupedStocks).map((org) => (
   <div className="stock-org-card" key={org.name + org.city}>
     <div className="stock-org-info">
