@@ -23,6 +23,19 @@ function Requests() {
     loadRequests();
   };
 
+  const rejectRequest = async (id) => {
+  try {
+    await axios.put(
+      `http://localhost:5000/api/request/reject/${id}`,
+      {},
+      { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
+    );
+    loadRequests();
+  } catch (err) {
+    alert(err.response?.data?.message || "Failed");
+  }
+};
+  
   return (
     <div>
       <h1>Blood Requests</h1>
