@@ -4,6 +4,7 @@ import axios from "axios";
 const [bloodGroup, setBloodGroup] = useState("");
 const [city, setCity] = useState("");
 const [searched, setSearched] = useState(false);
+const [loading, setLoading] = useState(true);
 
 function Stock() {
   const [stocks, setStocks] = useState([]);
@@ -12,10 +13,15 @@ function Stock() {
     axios.get("http://localhost:5000/api/stock", {
   headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
 })
-      .then((res) => setStocks(res.data))
-      .catch((err) => console.log(err));
-  }, []);
-
+      .then((res) => {
+      setStocks(res.data);
+      setLoading(false);
+    })
+    .catch((err) => {
+      console.log(err);
+      setLoading(false);
+    });
+}, []);
   const filteredStocks = stocks.filter((stock) => {
   const groupMatch = !bloodGroup || stock.bloodGroup === bloodGroup;
   const cityMatch =
@@ -39,6 +45,7 @@ function Stock() {
   return (
     <div>
       <h1>Blood Stock</h1>
+      {loading && <p className="empty-message">Loading stock...</p>}
       <form
       className="stock-search"
       onSubmit={(e) => {
