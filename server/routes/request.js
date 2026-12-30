@@ -85,4 +85,17 @@ router.get("/my", auth, userOrHospital, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+router.get("/history", auth, organizationOnly, async (req, res) => {
+  try {
+    const requests = await Request.find({
+      organization: req.user.id,
+      status: { $ne: "pending" },
+    }).sort({ _id: -1 });
+
+    res.json(requests);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 module.exports = router;
