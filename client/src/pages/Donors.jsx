@@ -8,8 +8,9 @@ function Donors() {
 
   const searchDonors = async () => {
     const res = await axios.get("http://localhost:5000/api/donor/search", {
-      params: { bloodGroup, city },
-    });
+  params: { bloodGroup, city },
+  headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+});
     setDonors(res.data);
   };
 
