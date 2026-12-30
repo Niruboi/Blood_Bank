@@ -42,6 +42,12 @@ function App() {
         <Route path="/donations" element={<ProtectedRoute><Donations /></ProtectedRoute>} />
         <Route path="/requests" element={<ProtectedRoute><Requests /></ProtectedRoute>} />
         <Route path="/donor-profile" element={<ProtectedRoute><DonorProfile /></ProtectedRoute>} />
+        <Route path="/my-requests" element={<ProtectedRoute><MyRequests /></ProtectedRoute>} />
+  
+    
+     
+   
+
       </Routes>
     </BrowserRouter>
   );
