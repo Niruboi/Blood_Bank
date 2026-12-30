@@ -75,6 +75,7 @@ useEffect(() => {
     <p>Available Donors</p>
   </div>
 </div>
+      <Link className="dashboard-card" to="/edit-profile">Edit Profile</Link>
       <Link className="dashboard-card" to="/stock">Blood Stock</Link>
       {role !== "donor" && (
   <Link className="dashboard-card" to="/donors">Search Donors</Link>
