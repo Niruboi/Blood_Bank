@@ -80,13 +80,7 @@ function EditProfile() {
       <h1>Edit Profile</h1>
 
       <form onSubmit={handleSubmit}>
-        <input
-          name="name"
-          placeholder="Name"
-          value={form.name}
-          onChange={handleChange}
-          required
-        />
+        <input name="name" placeholder="Name" value={form.name} onChange={handleChange} required />
 
         {role === "donor" && (
           <select
@@ -106,21 +100,9 @@ function EditProfile() {
           </select>
         )}
 
-        <input
-          name="city"
-          placeholder="City"
-          value={form.city}
-          onChange={handleChange}
-          required
-        />
+        <input name="city" placeholder="City" value={form.city} onChange={handleChange} required />
 
-        <input
-          name="phone"
-          placeholder="Phone"
-          value={form.phone}
-          onChange={handleChange}
-          required
-        />
+        <input name="phone" placeholder="Phone" pattern="[0-9]{10}" title="Enter 10 digit phone number" value={form.phone} onChange={handleChange} required />
 
         <button type="submit">Save Changes</button>
       </form>
