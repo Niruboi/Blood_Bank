@@ -70,5 +70,19 @@ router.get("/my", auth, donorOnly, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+router.get("/history", auth, organizationOnly, async (req, res) => {
+  try {
+    const donations = await Donation.find({
+      organization: req.user.id,
+      status: { $ne: "pending" },
+    })
+      .populate("donor", "name")
+      .sort({ _id: -1 });
+
+    res.json(donations);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 
 module.exports = router;
