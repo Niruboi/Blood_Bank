@@ -47,6 +47,7 @@ function Login() {
         <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <input type={showPassword ? "text" : "password"} placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         <button type="button" className="reject-btn" onClick={() => setShowPassword(!showPassword)}>{showPassword ? "Hide Password" : "Show Password"}</button>
+        <p className="auth-link"><Link to="/forgot-password">Forgot Password?</Link></p>
         <button type="submit">Login</button><p className="auth-link">New user? <Link to="/register">Register</Link>
   </p>
       </form>
