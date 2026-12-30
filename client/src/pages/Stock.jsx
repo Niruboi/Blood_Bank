@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import "./Stock.css";
 import axios from "axios";
+const [bloodGroup, setBloodGroup] = useState("");
+const [city, setCity] = useState("");
+const [searched, setSearched] = useState(false);
 
 function Stock() {
   const [stocks, setStocks] = useState([]);
@@ -13,7 +16,14 @@ function Stock() {
       .catch((err) => console.log(err));
   }, []);
 
-  const groupedStocks = stocks.reduce((groups, stock) => {
+  const filteredStocks = stocks.filter((stock) => {
+  const groupMatch = !bloodGroup || stock.bloodGroup === bloodGroup;
+  const cityMatch =
+    !city ||
+    stock.organization?.city?.toLowerCase().includes(city.toLowerCase());
+  return groupMatch && cityMatch;
+});
+  const groupedStocks = filteredStocks.reduce((groups, stock) => {
   const orgId = stock.organization?._id || "unknown";
   if (!groups[orgId]) {
     groups[orgId] = {
@@ -29,11 +39,47 @@ function Stock() {
   return (
     <div>
       <h1>Blood Stock</h1>
-      {stocks.length === 0 && (
+      <form
+      className="stock-search"
+      onSubmit={(e) => {
+        e.preventDefault();
+        setSearched(true);
+      }}
+    >
+      <select
+        value={bloodGroup}
+        onChange={(e) => setBloodGroup(e.target.value)}
+        required
+      >
+        <option value="">Blood Group</option>
+        <option>A+</option>
+        <option>A-</option>
+        <option>B+</option>
+        <option>B-</option>
+        <option>AB+</option>
+        <option>AB-</option>
+        <option>O+</option>
+        <option>O-</option>
+      </select>
+      <input
+        placeholder="City"
+        value={city}
+        onChange={(e) => setCity(e.target.value)}
+      />
+      <button type="submit">Search</button>
+    </form>
+
+    {!searched && (
+  <p className="empty-message">Select blood group and search stock</p>
+)}
+
+{searched && filteredStocks.length === 0 && (
   <p className="empty-message">No blood stock available</p>
 )}
-      {Object.values(groupedStocks).map((org) => (
-  <div className="stock-org-card" key={org.name + org.city}>
+
+{searched &&
+  Object.values(groupedStocks).map((org) => (
+    <div className="stock-org-card" key={org.name + org.city}>
     <div className="stock-org-info">
       <h3>{org.name}</h3>
       <p>{org.city}</p>
@@ -46,8 +92,8 @@ function Stock() {
       ))}
     </div>
   </div>
-))}
-    </div>
+  ))}
+</div>
   );
 }
 
