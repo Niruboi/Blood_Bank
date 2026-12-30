@@ -77,6 +77,16 @@ li {
   color: #888;
   padding: 24px 0;
 }
+/* Login/register link */
+.auth-link {
+  text-align: center;
+}
+.auth-link a {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  background: none;
+}
 @media (max-width: 600px) {
   #root > div {
     margin: 16px;
