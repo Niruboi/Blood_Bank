@@ -39,4 +39,21 @@ router.put("/approve/:id", auth, organizationOnly, async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+
+router.put("/reject/:id", auth, organizationOnly, async (req, res) => {
+  try {
+    const request = await Request.findOneAndUpdate(
+      { _id: req.params.id, organization: req.user.id, status: "pending" },
+      { status: "rejected" },
+      { new: true }
+    );
+    if (!request) {
+      return res.status(404).json({ message: "Blood request not found" });
+    }
+    res.json({ message: "Blood request rejected", request });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 module.exports = router;
