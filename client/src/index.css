@@ -186,6 +186,27 @@ li {
 .reject-btn:hover {
   background: rgba(255, 255, 255, 0.16) !important;
 }
+/* Success and error messages */
+.success-message {
+  padding: 14px 16px;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  border-radius: 14px;
+  color: #bbf7d0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.error-message {
+  padding: 14px 16px;
+  background: rgba(220, 38, 38, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  border-radius: 14px;
+  color: #fecaca;
+  text-align: center;
+  font-weight: 600;
+}
+
 /* Mobile */
 @media (max-width: 640px) {
   #root > div {
