@@ -9,6 +9,8 @@ function Dashboard() {
   const navigate = useNavigate();
 
   const [available, setAvailableState] = useState(true);
+  const [totalStock, setTotalStock] = useState(0);
+  const [donorCount, setDonorCount] = useState(0);
 
 useEffect(() => {
   if (role === "donor") {
@@ -21,6 +23,13 @@ useEffect(() => {
       .catch(() => {});
   }
 }, []);
+
+  useEffect(() => {
+  const headers = {
+    Authorization: `Bearer ${localStorage.getItem("token")}`,
+  };
+}, []);
+
   
   const logout = () => {
     localStorage.clear();
@@ -47,6 +56,16 @@ useEffect(() => {
       <h1>Welcome {name}</h1>
       <p>Role: {role}</p>
 
+    <div className="stats-row">
+    <div className="stat-card">
+      <h2>{totalStock}</h2>
+      <p>Total Blood Units</p>
+  </div>
+  <div className="stat-card">
+    <h2>{donorCount}</h2>
+    <p>Available Donors</p>
+  </div>
+</div>
       <Link className="dashboard-card" to="/stock">Blood Stock</Link>
       <Link className="dashboard-card" to="/donors">Search Donors</Link>
 
