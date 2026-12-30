@@ -16,10 +16,10 @@ const requestSchema = new mongoose.Schema({
   phone: { type: String, required: true },
   units: { type: Number, default: 1 },
   status: {
-    type: String,
-    enum: ["pending", "fulfilled"],
-    default: "pending",
-  },
+  type: String,
+  enum: ["pending", "fulfilled", "rejected"],
+  default: "pending",
+},
 });
 
 module.exports = mongoose.model("Request", requestSchema);
