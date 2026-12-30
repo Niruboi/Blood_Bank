@@ -21,7 +21,7 @@ const requestSchema = new mongoose.Schema({
   units: { type: Number, default: 1 },
   status: {
   type: String,
-  enum: ["pending", "fulfilled", "rejected"],
+  enum: ["pending", "fulfilled", "rejected", "cancelled"],
   default: "pending",
 },
 });
