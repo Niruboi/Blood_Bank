@@ -87,6 +87,7 @@ useEffect(() => {
     <Link className="dashboard-card" to="/my-donations">My Donations</Link>
     <div className="toggle-row">
       <span>Available for donation</span>
+      <p>Let other donors and hospitals see your availability</p>
       <label className="switch">
         <input type="checkbox" checked={available} onChange={toggleAvailable} />
         <span className="slider"></span>
