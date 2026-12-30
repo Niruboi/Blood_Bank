@@ -26,6 +26,15 @@ router.get("/search", async (req, res) => {
   }
 });
 
+router.get("/my-profile", auth, donorOnly, async (req, res) => {
+  try {
+    const donor = await Donor.findOne({ user: req.user.id });
+    res.json(donor);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 router.patch("/available", auth, donorOnly, async (req, res) => {
   try {
     const donor = await Donor.findOneAndUpdate(
