@@ -43,4 +43,20 @@ router.put("/approve/:id", auth, organizationOnly, async (req, res) => {
   }
 });
 
+router.put("/reject/:id", auth, organizationOnly, async (req, res) => {
+  try {
+    const donation = await Donation.findOneAndUpdate(
+      { _id: req.params.id, organization: req.user.id, status: "pending" },
+      { status: "rejected" },
+      { new: true }
+    );
+    if (!donation) {
+      return res.status(404).json({ message: "Donation request not found" });
+    }
+    res.json({ message: "Donation request rejected", donation });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 module.exports = router;
