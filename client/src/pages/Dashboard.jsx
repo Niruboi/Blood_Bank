@@ -28,8 +28,17 @@ useEffect(() => {
   const headers = {
     Authorization: `Bearer ${localStorage.getItem("token")}`,
   };
-}, []);
+  axios.get("http://localhost:5000/api/stock", { headers })
+    .then((res) => {
+      const total = res.data.reduce((sum, item) => sum + item.units, 0);
+      setTotalStock(total);
+    })
+    .catch(() => {});
 
+  axios.get("http://localhost:5000/api/donor/search", { headers })
+    .then((res) => setDonorCount(res.data.length))
+    .catch(() => {});
+}, []);
   
   const logout = () => {
     localStorage.clear();
