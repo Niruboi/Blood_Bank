@@ -6,6 +6,7 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
@@ -36,16 +37,17 @@ function Login() {
   navigate("/dashboard");
 }
     } catch (err) {
-      alert(err.response?.data?.message || "Login failed");
+      setError(err.response?.data?.message || "Login failed");
     }
   };
 
   return (
     <div>
       <h1>Login</h1>
+      {error && <p className="error-message">{error}</p>}
       <form onSubmit={handleLogin}>
         <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        <input type={showPassword ? "text" : "password"} placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        <input type={showPassword ? "text" : "password"} placeholder="Password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} required />
         <button type="button" className="reject-btn" onClick={() => setShowPassword(!showPassword)}>{showPassword ? "Hide Password" : "Show Password"}</button>
         <p className="auth-link"><Link to="/forgot-password">Forgot Password?</Link></p>
         <button type="submit">Login</button><p className="auth-link">New user? <Link to="/register">Register</Link>
