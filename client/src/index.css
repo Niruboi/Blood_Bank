@@ -146,7 +146,46 @@ li {
   border: none;
   color: #f87171;
 }
+/* Premium info cards */
+.info-card {
+  margin: 14px 0;
+  padding: 22px;
+  background:
+    radial-gradient(circle at top right, rgba(239, 68, 68, 0.24), transparent 55%),
+    rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+}
 
+.info-card h3 {
+  margin-top: 0;
+  font-size: 20px;
+  letter-spacing: -0.4px;
+}
+
+.info-card p {
+  color: #a3a3a3;
+}
+
+/* Approve/reject buttons */
+.card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.card-actions button {
+  flex: 1;
+}
+
+.reject-btn {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+.reject-btn:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+}
 /* Mobile */
 @media (max-width: 640px) {
   #root > div {
