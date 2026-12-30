@@ -1,0 +1,66 @@
+/* Home page */
+.home-page {
+  max-width: 900px !important;
+  text-align: center;
+}
+
+.home-subtitle {
+  color: #555;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Login/register buttons */
+.home-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.home-btn {
+  width: auto !important;
+  padding: 12px 28px !important;
+  background: #c62828 !important;
+  color: white !important;
+  border-radius: 8px;
+}
+
+.home-btn-outline {
+  background: white !important;
+  color: #c62828 !important;
+  border: 2px solid #c62828;
+}
+
+/* Feature cards */
+.home-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.home-card {
+  background: #fff5f5;
+  border: 1px solid #f3caca;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: left;
+}
+
+.home-card h3 {
+  color: #c62828;
+  margin-top: 0;
+}
+
+.home-card p {
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .home-features {
+    grid-template-columns: 1fr;
+  }
+}
