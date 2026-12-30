@@ -11,6 +11,7 @@ import Donations from "./pages/Donations";
 import Requests from "./pages/Requests";
 import DonorProfile from "./pages/DonorProfile";
 import Navbar from "./components/Navbar";
+import MyRequests from "./pages/MyRequests";
 
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem("token");
