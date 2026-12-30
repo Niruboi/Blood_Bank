@@ -1,11 +1,12 @@
 const express = require("express");
 const Donor = require("../models/Donor");
+const { auth, donorOnly } = require("../middleware/auth");
 
 const router = express.Router();
 
-router.post("/add", async (req, res) => {
+router.post("/add", auth, donorOnly, async (req, res) => {
   try {
-    const donor = await Donor.create(req.body);
+    const donor = await Donor.create({ ...req.body, user: req.user.id })
     res.status(201).json({ message: "Donor added", donor });
   } catch (err) {
     res.status(500).json({ message: err.message });
@@ -25,4 +26,19 @@ router.get("/search", async (req, res) => {
   }
 });
 
+router.patch("/available", auth, donorOnly, async (req, res) => {
+  try {
+    const donor = await Donor.findOneAndUpdate(
+      { user: req.user.id },
+      { available: req.body.available },
+      { new: true }
+    );
+    if (!donor) {
+      return res.status(404).json({ message: "Donor profile not found" });
+    }
+    res.json({ message: "Availability updated", donor });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
 module.exports = router;
