@@ -16,6 +16,8 @@ import MyRequests from "./pages/MyRequests";
 import EditProfile from "./pages/EditProfile";
 import MyDonations from "./pages/MyDonations";
 import History from "./pages/History";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 
 
 function ProtectedRoute({ children }) {
@@ -51,6 +53,8 @@ function App() {
         <Route path="/edit-profile" element={<ProtectedRoute><EditProfile /></ProtectedRoute>}/>
         <Route path="/my-donations" element={<ProtectedRoute><MyDonations /></ProtectedRoute>}/>
         <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>}/>
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
   
     
      
