@@ -10,11 +10,20 @@ import UpdateStock from "./pages/UpdateStock";
 import Donations from "./pages/Donations";
 import Requests from "./pages/Requests";
 import DonorProfile from "./pages/DonorProfile";
+import Navbar from "./components/Navbar";
 
-const ProtectedRoute = ({ children }) => {
+function ProtectedRoute({ children }) {
   const token = localStorage.getItem("token");
-  return token ? children : <Navigate to="/login" />;
-};
+  if (!token) {
+    return <Navigate to="/login" />;
+  }
+  return (
+    <>
+      <Navbar />
+      {children}
+    </>
+  );
+}
 
 function App() {
   return (
