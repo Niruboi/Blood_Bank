@@ -33,8 +33,6 @@ Blood_Bank/
   client/   React frontend
   server/   Express backend
 
-
-  Setup
   
 Backend
 cd server
