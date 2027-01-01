@@ -32,7 +32,9 @@ A full-stack Blood Bank web application built with React, Node.js, Express and M
 Blood_Bank/
   client/   React frontend
   server/   Express backend
+```
 
+## Setup
   
 Backend
 cd server
