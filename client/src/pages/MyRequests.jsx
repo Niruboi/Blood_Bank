@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 
 function MyRequests() {
   const [requests, setRequests] = useState([]);
 
   useEffect(() => {
     axios
-      .get("http://localhost:5000/api/request/my", {
+      .get(`${API_URL}/api/request/my`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
@@ -18,7 +19,7 @@ function MyRequests() {
   const cancelRequest = async (id) => {
   try {
     await axios.put(
-      `http://localhost:5000/api/request/cancel/${id}`,
+      `${API_URL}/api/request/cancel/${id}`,
       {},
       {
         headers: {

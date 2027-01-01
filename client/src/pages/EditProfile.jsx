@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 import { useNavigate } from "react-router-dom";
 
 function EditProfile() {
@@ -19,7 +20,7 @@ function EditProfile() {
     };
 
     axios
-      .get("http://localhost:5000/api/auth/profile", { headers })
+      .get(`${API_URL}/api/auth/profile`, { headers })
       .then((res) => {
         setForm((old) => ({
           ...old,
@@ -32,7 +33,7 @@ function EditProfile() {
 
     if (role === "donor") {
       axios
-        .get("http://localhost:5000/api/donor/my-profile", { headers })
+        .get(`${API_URL}/api/donor/my-profile`, { headers })
         .then((res) => {
           if (res.data) {
             setForm((old) => ({
@@ -57,12 +58,12 @@ function EditProfile() {
     };
 
     try {
-      await axios.patch("http://localhost:5000/api/auth/profile", form, {
+      await axios.patch(`${API_URL}/api/auth/profile`, form, {
         headers,
       });
 
       if (role === "donor") {
-        await axios.patch("http://localhost:5000/api/donor/profile", form, {
+        await axios.patch(`${API_URL}/api/donor/profile`, form, {
           headers,
         });
       }

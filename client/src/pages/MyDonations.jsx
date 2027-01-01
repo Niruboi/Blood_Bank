@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 
 function MyDonations() {
   const [donations, setDonations] = useState([]);
 
   useEffect(() => {
     axios
-      .get("http://localhost:5000/api/donation/my", {
+      .get(`${API_URL}/api/donation/my`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },

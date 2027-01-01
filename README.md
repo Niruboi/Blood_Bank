@@ -56,5 +56,17 @@ npm run dev
 
 Open http://localhost:5173
 
-Screenshots
-Screenshots will be added after final UI testing.
+## Screenshots
+
+### Home
+![Home](snapshots/Home.png)
+
+### Dashboard
+![Dashboard](snapshots/Dashboard.png)
+
+### Blood Stock
+![Blood Stock](snapshots/Stock.png)
+
+### Donors
+![Donors](snapshots/Donors.png)
+

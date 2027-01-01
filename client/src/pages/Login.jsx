@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 import { Link, useNavigate } from "react-router-dom";
 
 function Login() {
@@ -13,7 +14,7 @@ function Login() {
     e.preventDefault();
 
     try {
-      const res = await axios.post("http://localhost:5000/api/auth/login", {
+      const res = await axios.post(`${API_URL}/api/auth/login`, {
         email,
         password,
       });
@@ -24,7 +25,7 @@ function Login() {
 
       if (res.data.role === "donor") {
         const profileRes = await axios.get(
-          "http://localhost:5000/api/donor/my-profile",
+          `${API_URL}/api/donor/my-profile`,
           {
             headers: { Authorization: `Bearer ${res.data.token}` },
           }

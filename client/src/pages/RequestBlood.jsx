@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 
 function RequestBlood() {
   const [organizations, setOrganizations] = useState([]);
@@ -13,7 +14,7 @@ function RequestBlood() {
   });
 
   useEffect(() => {
-    axios.get("http://localhost:5000/api/auth/organizations")
+    axios.get(`${API_URL}/api/auth/organizations`)
       .then((res) => setOrganizations(res.data));
   }, []);
 
@@ -25,7 +26,7 @@ function RequestBlood() {
     e.preventDefault();
     const token = localStorage.getItem("token");
     try {
-      await axios.post("http://localhost:5000/api/request/add", form, {
+      await axios.post(`${API_URL}/api/request/add`, form, {
         headers: { Authorization: `Bearer ${token}` },
       });
       alert("Blood request sent");

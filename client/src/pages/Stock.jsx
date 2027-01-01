@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./Stock.css";
 import axios from "axios";
+import API_URL from "../api";
 
 
 function Stock() {
@@ -8,10 +9,12 @@ function Stock() {
   const [bloodGroup, setBloodGroup] = useState("");
   const [city, setCity] = useState("");
   const [searched, setSearched] = useState(false);
+  const [searchedBloodGroup, setSearchedBloodGroup] = useState("");
+  const [searchedCity, setSearchedCity] = useState("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get("http://localhost:5000/api/stock", {
+    axios.get(`${API_URL}/api/stock`, {
   headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
 })
       .then((res) => {
@@ -24,10 +27,15 @@ function Stock() {
     });
 }, []);
   const filteredStocks = stocks.filter((stock) => {
-  const groupMatch = !bloodGroup || stock.bloodGroup === bloodGroup;
+  const groupMatch =
+    !searchedBloodGroup || stock.bloodGroup === searchedBloodGroup;
+
   const cityMatch =
-    !city ||
-    stock.organization?.city?.toLowerCase().includes(city.toLowerCase());
+    !searchedCity ||
+    stock.organization?.city
+      ?.toLowerCase()
+      .includes(searchedCity.toLowerCase());
+
   return groupMatch && cityMatch;
 });
   const groupedStocks = filteredStocks.reduce((groups, stock) => {
@@ -44,22 +52,23 @@ function Stock() {
 }, {});
   
   return (
-    <div>
+    <div className="stock-page">
       <h1>Blood Stock</h1>
       {loading && <p className="empty-message">Loading stock...</p>}
       <form
       className="stock-search"
       onSubmit={(e) => {
-        e.preventDefault();
-        setSearched(true);
-      }}
+      e.preventDefault();
+      setSearchedBloodGroup(bloodGroup);
+      setSearchedCity(city);
+      setSearched(true);
+    }}
     >
       <select
         value={bloodGroup}
         onChange={(e) => setBloodGroup(e.target.value)}
-        required
       >
-        <option value="">Blood Group</option>
+        <option value="">All Stocks</option>
         <option>A+</option>
         <option>A-</option>
         <option>B+</option>

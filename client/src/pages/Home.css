@@ -1,3 +1,6 @@
+html {
+  scroll-behavior: smooth;
+}
 /* Premium home page */
 .home-page {
   width: 100% !important;

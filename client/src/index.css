@@ -69,8 +69,37 @@ textarea:focus {
   box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.16);
 }
 
+/* Themed dropdown */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 48px;
+  border-color: rgba(255, 255, 255, 0.22);
+  background-color: rgba(0, 0, 0, 0.42);
+  background-image:
+    linear-gradient(45deg, transparent 50%, #f87171 50%),
+    linear-gradient(135deg, #f87171 50%, transparent 50%);
+  background-position:
+    calc(100% - 22px) 50%,
+    calc(100% - 16px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+}
+
+select:hover {
+  border-color: rgba(239, 68, 68, 0.65);
+}
+
 select option {
-  color: black;
+  background: #160404;
+  color: #fff;
+}
+
+select option:checked {
+  background: #991b1b;
+  color: #fff;
 }
 
 /* Password eye button */
@@ -87,17 +116,21 @@ select option {
   top: 50%;
   right: 10px;
   transform: translateY(-50%);
-  width: 36px;
-  height: 36px;
+  width: 35px;
+  height: 35px;
+  font-size: 24px;
   padding: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 17px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #bd3e3efa;
+  box-shadow: none;
   line-height: 1;
 }
 
 .eye-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: transparent;
   transform: translateY(-50%);
 }
 

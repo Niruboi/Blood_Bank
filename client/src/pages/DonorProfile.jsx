@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 import { useNavigate } from "react-router-dom";
 
 function DonorProfile() {
@@ -18,7 +19,7 @@ function DonorProfile() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post("http://localhost:5000/api/donor/add", form, {
+      await axios.post(`${API_URL}/api/donor/add`, form, {
   headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
 });
       alert("Donor profile saved");

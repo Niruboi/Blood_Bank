@@ -14,7 +14,8 @@ function Navbar() {
   return (
     <div className="navbar">
       <Link className="navbar-title" to="/dashboard">
-        Blood Bank
+        <span className="title-drop"></span>
+        <span className="title-text">Blood Bank</span>
       </Link>
       <div className="navbar-links">
         <Link to="/dashboard">Dashboard</Link>

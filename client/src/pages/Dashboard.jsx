@@ -1,6 +1,7 @@
 import "./Dashboard.css";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import API_URL from "../api";
 import { useState, useEffect } from "react";
 
 function Dashboard() {
@@ -14,7 +15,7 @@ function Dashboard() {
 
 useEffect(() => {
   if (role === "donor") {
-    axios.get("http://localhost:5000/api/donor/my-profile", {
+    axios.get(`${API_URL}/api/donor/my-profile`, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       })
       .then((res) => {
@@ -28,14 +29,14 @@ useEffect(() => {
   const headers = {
     Authorization: `Bearer ${localStorage.getItem("token")}`,
   };
-  axios.get("http://localhost:5000/api/stock", { headers })
+  axios.get(`${API_URL}/api/stock`, { headers })
     .then((res) => {
       const total = res.data.reduce((sum, item) => sum + item.units, 0);
       setTotalStock(total);
     })
     .catch(() => {});
 
-  axios.get("http://localhost:5000/api/donor/search", { headers })
+  axios.get(`${API_URL}/api/donor/search`, { headers })
     .then((res) => setDonorCount(res.data.length))
     .catch(() => {});
 }, []);
@@ -50,7 +51,7 @@ useEffect(() => {
   setAvailableState(value);
   try {
     await axios.patch(
-      "http://localhost:5000/api/donor/available",
+      `${API_URL}/api/donor/available`,
       { available: value },
       { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
     );

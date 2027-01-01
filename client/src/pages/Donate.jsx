@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 
 function Donate() {
   const [organizations, setOrganizations] = useState([]);
   const [form, setForm] = useState({ organization: "", bloodGroup: "", units: 1 });
 
   useEffect(() => {
-    axios.get("http://localhost:5000/api/auth/organizations")
+    axios.get(`${API_URL}/api/auth/organizations`)
       .then((res) => setOrganizations(res.data));
   }, []);
 
@@ -18,7 +19,7 @@ function Donate() {
     e.preventDefault();
     const token = localStorage.getItem("token");
     try {
-      await axios.post("http://localhost:5000/api/donation/add", form, {
+      await axios.post(`${API_URL}/api/donation/add`, form, {
         headers: { Authorization: `Bearer ${token}` },
       });
       alert("Donation request sent");

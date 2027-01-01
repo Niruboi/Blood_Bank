@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import API_URL from "../api";
 
 function UpdateStock() {
   const [form, setForm] = useState({ bloodGroup: "", units: 0 });
@@ -12,7 +13,7 @@ function UpdateStock() {
     e.preventDefault();
     const token = localStorage.getItem("token");
     try {
-      await axios.post("http://localhost:5000/api/stock/update", form, {
+      await axios.post(`${API_URL}/api/stock/update`, form, {
         headers: { Authorization: `Bearer ${token}` },
       });
       alert("Stock updated");
